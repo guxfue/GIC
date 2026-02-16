@@ -1,0 +1,32 @@
+Descripción General del Sistema
+El sistema GIC implementa un patrón de diseño basado en herencia para gestionar tres tipos de clientes (Regular, Premium y Corporativo) que heredan de una clase base Cliente. La arquitectura utiliza composición para relacionar el GestorClientes con sus componentes de persistencia, y dependencias para las validaciones y operaciones de serialización.
+
+Jerarquía de Herencia Principal
+La clase Cliente actúa como clase base abstracta que define la estructura común: atributos privados (_nombre, _email, _telefono, _direccion, _fecha_registro, _activo) y métodos públicos con properties para encapsulación. Las tres subclases (ClienteRegular, ClientePremium, ClienteCorporativo) heredan esta estructura y extienden la funcionalidad con atributos y métodos específicos.
+
+Polimorfismo Implementado
+El método calcular_descuento() es abstracto en la clase base y se implementa de manera diferente en cada subclase:
+
+ClienteRegular: Calcula descuento basado en puntos acumulados (0%, 5%, 10%)
+
+ClientePremium: Calcula descuento basado en nivel de membresía (15%, 20%, 25%)
+
+ClienteCorporativo: Calcula descuento basado en volumen de compras (15%-30%)
+
+Este diseño permite tratar todos los clientes de manera uniforme mientras mantiene comportamientos específicos.
+​
+
+Relación de Composición
+GestorClientes tiene una relación de composición (diamante relleno) con Cliente con multiplicidad 1 a 0..* , indicando que el gestor contiene una colección de clientes y es responsable de su ciclo de vida. También compone un GestorPersistencia (multiplicidad 1 a 1) para manejar el almacenamiento en archivos JSON y CSV.
+
+Relaciones de Dependencia
+La clase Cliente depende de Validador (línea punteada con flecha) para validar emails, teléfonos y nombres durante la construcción y modificación de objetos. El GestorPersistencia depende de Cliente para serializar objetos a diccionarios para almacenamiento.
+​
+
+Jerarquía de Excepciones
+Se implementa una jerarquía de excepciones personalizadas donde ClienteError hereda de Exception de Python, y las excepciones específicas (EmailInvalidoError, TelefonoInvalidoError, ClienteNoEncontradoError, ClienteDuplicadoError) heredan de ClienteError. ArchivoError hereda directamente de Exception para manejar errores de persistencia.
+​
+
+Encapsulación
+Todos los atributos son privados (prefijo _) y se acceden mediante properties, implementando el principio de encapsulación de POO. Los setters incluyen validaciones para garantizar la integridad de los datos.
+​

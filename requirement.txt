@@ -1,0 +1,13 @@
+# Dependencias del proyecto GIC
+# Python 3.8+
+
+# No se requieren dependencias externas
+# El proyecto usa solo bibliotecas estándar de Python:
+# - json
+# - csv
+# - os
+# - shutil
+# - datetime
+# - re
+# - unittest
+# - sys
